@@ -587,5 +587,277 @@ Body | code | Integer |   |   | 응답 코드
   | attribute | HashMap | result | PostDto | 저장된 피드 정보
 
 
+<h3>3.2 전체 피드 조회</h3>
+<ul>
+<li><code>get</code> api/posts/timeline</li>
+<li>설명 : 전체 피드 조회</li>
+</ul>
+<blockquote>
+<p><strong>Request</strong></p>
+</blockquote>
 
+
+구분 | 이름 | 타입 | 필수여부 | 설명
+-- | -- | -- | -- | --
+Header | Authorization | String | Y | 로그인해서 얻은 토큰
+Request |   |   |   |  
+Param | page | Integer | Y | 리스트 페이지 (0부터 시작)
+  | size | Integer | Y | 개수
+> **Response**
+> 
+
+| 구분 | 필드명 | 타입 | 하위 필드 | 하위 필드 타입 | 설명 |
+| --- | --- | --- | --- | --- | --- |
+| Body | "_embedded” | Object | Posts | List<Posts> |  |
+|  | "_links” | Object | next | HashMap
+{”href”: XXX} | 다음 페이지네이션 링크 |
+
+### 3.3 내가 생성한 피드
+
+- `get` api/posts/myFeed
+- 설명 : 내가 생성한 피드들만 조회
+
+> **Request**
+> 
+
+| 구분 | 이름 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- | --- |
+| Header | Authorization | String | Y | 로그인해서 얻은 토큰 |
+| Request
+Param | page | Integer | Y | 리스트 페이지 (0부터 시작) |
+|  | size | Integer | Y | 개수 |
+
+> **Response**
+> 
+
+| 구분 | 필드명 | 타입 | 하위 필드 | 하위 필드 타입 | 설명 |
+| --- | --- | --- | --- | --- | --- |
+| Body | "_embedded” | Object | Posts | List<Posts> |  |
+|  | "_links” | Object | next | HashMap
+{”href”: XXX} | 다음 페이지네이션 링크 |
+
+### 3.4 피드 수정하기
+
+- `put` api/posts/update/{postId}
+- 설명 : 내가 생성한 피드들만 조회
+
+> **Request**
+> 
+
+| 구분 | 이름 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- | --- |
+| Header | Authorization | String | Y | 로그인해서 얻은 토큰 |
+| Request
+Param | postId | Integer | Y | 리스트 페이지 (0부터 시작) |
+| Body | contents | String | Y | 수정할 내용 |
+|  | pictureUrl | String | N | 수정할 사진 url |
+
+> **Response**
+> 
+
+| 구분 | 필드명 | 타입 | 하위 필드 | 하위 필드 타입 | 설명 |
+| --- | --- | --- | --- | --- | --- |
+| Body | code | Integer |  |  | 응답 코드 |
+|  | message | String |  |  | 응답 메세지 |
+|  | attribute | HashMap | result | PostDto | 저장된 피드 정보 |
+
+### 3.5 피드 삭제하기
+
+- `get` api/posts/delete/{postId}
+- 설명 : 내가 생성한 피드들만 조회
+
+> **Request**
+> 
+
+| 구분 | 이름 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- | --- |
+| Header | Authorization | String | Y | 로그인해서 얻은 토큰 |
+| Request
+Param | postId | Integer | Y | 삭제할 postId |
+
+> **Response**
+> 
+
+| 구분 | 필드명 | 타입 | 하위 필드 | 하위 필드 타입 | 설명 |
+| --- | --- | --- | --- | --- | --- |
+| Body | code | Integer |  |  | 응답 코드 |
+|  | message | String |  |  | 응답 메세지 |
+|  | attribute | HashMap | result | postId | 삭제된 postId  |
+
+### 3.6 피드 좋아요 기능
+
+- `post` api/posts/like/{postId}
+- 설명 : 내가 생성한 피드들만 조회
+
+> **Request**
+> 
+
+| 구분 | 이름 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- | --- |
+| Header | Authorization | String | Y | 로그인해서 얻은 토큰 |
+| Request
+Param | postId | Integer | Y | 좋아요 누를 postId |
+
+> **Response**
+> 
+
+| 구분 | 필드명 | 타입 | 하위 필드 | 하위 필드 타입 | 설명 |
+| --- | --- | --- | --- | --- | --- |
+| Body | code | Integer |  |  | 응답 코드 |
+|  | message | String |  |  | 응답 메세지 |
+|  | attribute | HashMap | result | heartCount | 좋아요 개수 |
+
+### 3.6 댓글 추가하기
+
+- `post` api/posts/comments/create
+- 설명 : 내가 생성한 피드들만 조회
+
+> **Request**
+> 
+
+| 구분 | 이름 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- | --- |
+| Header | Authorization | String | Y | 로그인해서 얻은 토큰 |
+| Body | postId | Integer | Y | 좋아요 누를 postId |
+|  | contents | String | Y | 댓글 내용 |
+
+> **Response**
+> 
+
+| 구분 | 필드명 | 타입 | 하위 필드 | 하위 필드 타입 | 설명 |
+| --- | --- | --- | --- | --- | --- |
+| Body | code | Integer |  |  | 응답 코드 |
+|  | message | String |  |  | 응답 메세지 |
+|  | attribute | HashMap | result | CommentDto | 생성한 댓글 조회 |
+
+### 3.7 댓글 전체 조회
+
+- `get` api/posts/comments/list/{postId}
+- 설명 : 전체 댓글 조회
+
+> **Request**
+> 
+
+| 구분 | 이름 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- | --- |
+| Header | Authorization | String | Y | 로그인해서 얻은 토큰 |
+| Request
+Param | postId | Long | Y | 댓글 조회 할 피드 ID |
+
+> **Response**
+> 
+
+| 구분 | 필드명 | 타입 | 하위 필드 | 하위 필드 타입 | 설명 |
+| --- | --- | --- | --- | --- | --- |
+| Body | code | Integer |  |  | 응답 코드 |
+|  | message | String |  |  | 응답 메세지 |
+|  | attribute | HashMap | result | CommentDto | 좋아요 개수 |
+|  | commentCount | Integer |  |  | 댓글 총 개수 |
+
+### 3.8 댓글 수정하기
+
+- `get` api/posts/comments/update/{postId}
+- 설명 : 댓글 수정하기
+
+> **Request**
+> 
+
+| 구분 | 이름 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- | --- |
+| Header | Authorization | String | Y | 로그인해서 얻은 토큰 |
+| Request
+Param | commentId | Long | Y | 댓글 수정 할 ID |
+
+> **Response**
+> 
+
+| 구분 | 필드명 | 타입 | 하위 필드 | 하위 필드 타입 | 설명 |
+| --- | --- | --- | --- | --- | --- |
+| Body | code | Integer |  |  | 응답 코드 |
+|  | message | String |  |  | 응답 메세지 |
+|  | attribute | HashMap | result | CommentDto | 좋아요 개수 |
+
+### 3.9 댓글 삭제하기
+
+- `get` api/posts/comments/delete/{commentId}/posts/{postId}
+- 설명 : 댓글 삭제하기
+
+> **Request**
+> 
+
+| 구분 | 이름 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- | --- |
+| Header | Authorization | String | Y | 로그인해서 얻은 토큰 |
+| Request
+Param | commentId | Long | Y | 삭제할 댓글 ID |
+|  | postId | Long | Y | 삭제 할 피드 ID |
+
+> **Response**
+> 
+
+| 구분 | 필드명 | 타입 | 하위 필드 | 하위 필드 타입 | 설명 |
+| --- | --- | --- | --- | --- | --- |
+| Body | code | Integer |  |  | 응답 코드 |
+|  | message | String |  |  | 응답 메세지 |
+|  | attribute | HashMap | result | postId |  삭제한 댓글의 postId |
+|  |  |  |  | deleteCommentId | 삭제한 댓글 ID |
+
+### 3.99 DTO 리스트
+
+> PostSaveRequestDto
+> 
+
+```json
+private String contents;
+private String pictureUrl;
+```
+
+| 필드명 | 타입 | 하위 필드 | 하위 필드 타입 | 설명 |
+| --- | --- | --- | --- | --- |
+| contents | String |  |  | 피드 작성 내용 |
+| pictureUrl | String |  |  | 피드 첨부 사진 Url |
+
+> PostsDto
+> 
+
+```json
+private Long id;
+private String userId;
+private String contents;
+private List<String> heartsCount;
+private String pictureUrl;
+private LocalDateTime createDt;
+private LocalDateTime updateDt;
+```
+
+| 필드명 | 타입 | 하위 필드 | 하위 필드 타입 | 설명 |
+| --- | --- | --- | --- | --- |
+| id | Integer |  |  | ID (불변) |
+| userId | String |  |  | User 테이블의 ID |
+| contents | String |  |  | 피드 작성 내용 |
+| heartsCount | List<String> |  |  | 좋아요 갯수 |
+| pictureUrl | String |  |  | 피드 첨부 사진 Url |
+| createDt | LocalDateTime |  |  | 피드 생성 날짜 |
+| updateDt | LocalDateTime |  |  | 피드 수정 날짜(최신) |
+
+> CommentDto
+> 
+
+```json
+private Long id;
+private Long postId;
+private String commentUser;
+private String contents;
+private LocalDateTime createDt;
+private LocalDateTime updateDt;
+```
+
+| 필드명 | 타입 | 하위 필드 | 하위 필드 타입 | 설명 |
+| --- | --- | --- | --- | --- |
+| id | Long |  |  | ID (불변) |
+| postId | Long |  |  | User 테이블의 ID |
+| commentUser | String |  |  | 피드 작성 내용 |
+| contents | String |  |  | 좋아요 갯수 |
+| createDt | LocalDateTime |  |  | 피드 생성 날짜 |
+| updateDt | LocalDateTime |  |  | 피드 수정 날짜(최신) |
 
