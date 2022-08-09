@@ -575,4 +575,17 @@ Header | Authorization | String | Y | 로그인해서 얻은 토큰
 Body | contents | String | Y | 피드 내용
   | pictureUrl | String | N | 사진 url
 
+<blockquote>
+<p><strong>Response</strong></p>
+</blockquote>
+
+
+구분 | 필드명 | 타입 | 하위 필드 | 하위 필드 타입 | 설명
+-- | -- | -- | -- | -- | --
+Body | code | Integer |   |   | 응답 코드
+  | message | String |   |   | 응답 메세지
+  | attribute | HashMap | result | PostDto | 저장된 피드 정보
+
+
+
 
