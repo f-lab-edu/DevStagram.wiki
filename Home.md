@@ -558,140 +558,21 @@ false → 마감 |
 | _links | Object | detail | HashMap
 {”href”: XXX} | 상세 페이지 주소 |
 
+<h2>3. devast-posts</h2>
+<h3>3.1 피드 생성</h3>
+<ul>
+<li><code>post</code> api/posts/create</li>
+<li>설명 : 피드 생성</li>
+</ul>
+<blockquote>
+<p><strong>Request</strong></p>
+</blockquote>
 
-## 3. devast-posts
-### 3.1 피드 생성
 
-- `post` api/posts/create
-- 설명 : 피드 생성
+구분 | 이름 | 타입 | 필수여부 | 설명
+-- | -- | -- | -- | --
+Header | Authorization | String | Y | 로그인해서 얻은 토큰
+Body | contents | String | Y | 피드 내용
+  | pictureUrl | String | N | 사진 url
 
-> **Request**
-> 
 
-> **Response**
-> 
-
-### 3.2 전체 피드 조회
-
-- `get` api/posts/timeline
-- 설명 : 전체 피드 조회
-
-> **Request**
-> 
-
-> **Response**
-> 
-
-### 3.3 내가 생성한 피드
-
-- `get` api/posts/myFeed
-- 설명 : 내가 생성한 피드들만 조회
-
-> **Request**
-> 
-
-> **Response**
-> 
-
-### 3.4 피드 수정하기
-
-- `put` api/posts/update/{postId}
-- 설명 : 내가 생성한 피드들만 조회
-
-> **Request**
-> 
-
-> **Response**
-> 
-
-### 3.5 피드 삭제하기
-
-- `get` api/posts/delete/{postId}
-- 설명 : 내가 생성한 피드들만 조회
-
-> **Request**
-> 
-
-> **Response**
-> 
-
-### 3.6 피드 좋아요 기능
-
-- `post` api/posts/like/{postId}
-- 설명 : 내가 생성한 피드들만 조회
-
-> **Request**
-> 
-
-> **Response**
-> 
-
-### 3.6 댓글 추가하기
-
-- `post` api/posts/comments/create
-- 설명 : 내가 생성한 피드들만 조회
-
-> **Request**
-> 
-
-> **Response**
-> 
-
-### 3.7 댓글 전체 조회
-
-- `get` api/posts/comments/list/{postId}
-- 설명 : 전체 댓글 조회
-
-> **Request**
-> 
-
-> **Response**
-> 
-
-### 3.8 댓글 수정하기
-
-- `get` api/posts/comments/update/{postId}
-- 설명 : 댓글 수정하기
-
-> **Request**
-> 
-
-> **Response**
-> 
-
-### 3.9 댓글 삭제하기
-
-- `get` api/posts/comments/delete/{commentId}/posts/{postId}
-- 설명 : 댓글 삭제하기
-
-> **Request**
-> 
-
-> **Response**
-> 
-
-### 3.99 DTO 리스트
-
-> PostSaveRequestDto
-> 
-
-```json
-private String contents;
-private String pictureUrl;
-```
-
-> PostsDto
-> 
-
-```json
-private Long id;
-private String userId;
-private String contents;
-private List<String> heartsCount;
-private String pictureUrl;
-private LocalDateTime createDt;
-private LocalDateTime updateDt;
-```
-
-> CommentDto
->
